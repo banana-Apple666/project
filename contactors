@@ -1,0 +1,138 @@
+#所有联系人信息
+contactors = {
+    'xiejunnan':{'phone':'12331','email':'221@qq.com'},
+    'yangwenying':{'phone':'34532','email':'231@qq.com'},
+    'liucan':{'phone':'12321','email':'241@qq.com'},
+    'mother':{'phone':'16435','email':'271@qq.com'},
+    'father':{'phone':'74224','email':'291@qq.com'},
+}
+
+# 添加联系人
+def add():
+    name = input('请输入名字：').strip()
+    # 如果名字为空
+    if not name:
+        print('名字不能为空！')
+        return
+    # 联系人已经存在
+    if name in contactors.keys():
+        print(f'联系人{name}已存在')
+        return
+
+    #电话
+    phone = input('请输入电话：').strip()
+    if not phone.isdigit():
+        print('电话格式错误，请重新输入，必须是纯数字')
+        return
+
+    #电子邮件
+    email = input('请输入邮件地址：').strip()
+    if '@' not in email or email.count('@') != 1 or email.startswith('@') or email.endswith('@'):
+        print('邮箱必须包含‘@’符号！')
+        return
+
+    #添加联系人条件满足时
+    contactors[name] = {
+        'phone':phone,'email':email
+    }
+    print(f"添加{name}联系人成功")
+    print(contactors)
+
+# 删除联系人
+def delete():
+    name = input('请输入需要删除的联系人:').strip()
+
+    #如果姓名存在
+    if name in contactors.keys():
+        contactors.pop(name)
+        print(f'联系人{name}删除成功')
+
+    #如果姓名存在
+    else:
+        print('查无此人')
+
+# 修改联系人
+def fix():
+    name = input('请输入修改的名字：').strip()
+
+    #如果名字不存在
+    if name not in contactors.keys():
+        print('查无此人')
+        return
+
+    #如果存在进行修改
+    else:
+        num = input('请选择需要修改的项目：电话请输入1，邮箱请输入2:')
+        fix_value = input('并输入修改后的值：').strip()
+        if num=='1':
+            if not fix_value.isdigit():
+                print('电话格式错误，请重新输入，必须是纯数字')
+                return
+            else:
+                contactors[name]['phone'] = fix_value
+                print('修改成功')
+        if num=='2':
+            if '@' not in fix_value or fix_value.count('@') != 1 or fix_value.startswith('@') or fix_value.endswith('@'):
+                print('邮箱必须包含‘@’符号！')
+            else:
+                contactors[name]['email'] = fix_value
+                print('修改成功')
+
+
+
+#查找联系人
+def check():
+    name = input('请输入名字：').strip()
+
+    # 如果联系人存在
+    if name in contactors.keys():
+        print(contactors.items())
+
+    #如果联系人不存在
+    else:
+        print('查无此人')
+
+# 显示所有联系人信息
+def show_all():
+    for item in contactors.items():
+        print(item)
+
+    if not contactors.items():
+        print('暂无联系人')
+
+# 退出
+def esc():
+    print('感谢使用，再见！')
+
+
+
+
+# 用户运行界面
+def main():
+    while True:
+        print("\n========== 命令行通讯录 1.0 ==========")
+        print("1. 添加联系人")
+        print("2. 删除联系人")
+        print("3. 修改联系人")
+        print("4. 查找联系人")
+        print("5. 显示所有联系人")
+        print("6. 退出")
+        choice = input("请选择操作（1-6）: ").strip()
+        if choice == '1':
+            add()
+        if choice == '2':
+            delete()
+        if choice == '3':
+            fix()
+        if choice == '4':
+            check()
+        if choice == '5':
+            show_all()
+        if choice == '6':
+            esc()
+
+if __name__ == '__main__':
+    main()
+
+
+
